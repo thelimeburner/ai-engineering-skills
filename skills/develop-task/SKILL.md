@@ -37,7 +37,7 @@ Never probe multiple providers to guess where an identifier belongs. Routing is 
 0. `load-task`
 1. `investigate-task`
 2. `plan-change`
-3. `design-tests`
+3. `design-tests` (use `design-bdd-tests` for the minimal functional Given/When/Then plan)
 4. `implement-change`
 5. `verify-change`
 6. `adversarial-review`

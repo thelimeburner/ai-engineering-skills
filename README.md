@@ -8,6 +8,8 @@ The core loop is:
 
 `develop-task` orchestrates that loop. `load-task` routes GitHub, Jira, or free-form work into one provider-neutral task contract. `debug-issue` is a separate evidence-first debugging workflow.
 
+During `design-tests`, `design-bdd-tests` creates the functional Given/When/Then plan. Reuse existing coverage and add only the scenarios needed to protect distinct changed behaviors or material risks; BDD does not require a new framework or an end-to-end suite.
+
 ## Design principles
 
 - AI owns execution; engineers own correctness and risk.
@@ -29,6 +31,7 @@ The core loop is:
 | `investigate-task` | Trace the relevant system before changing code. |
 | `plan-change` | Produce the smallest viable implementation plan and identify risks. |
 | `design-tests` | Turn requirements into an implementation-independent behavioral test plan. |
+| `design-bdd-tests` | Create the smallest sufficient BDD plan for the change, reusing existing functional coverage. |
 | `implement-change` | Implement the approved plan with a minimal, focused diff. |
 | `verify-change` | Run the repository's actual correctness checks and report evidence. |
 | `adversarial-review` | Review the diff skeptically for correctness, security, and operational failures. |
@@ -101,6 +104,8 @@ For free-form feature work:
 For a focused phase:
 
 `Use investigate-task on <task>. Do not modify code.`
+
+`Use design-bdd-tests to create a minimal Given/When/Then test plan for <change>.`
 
 `Use adversarial-review on the current diff against <requirements>.`
 

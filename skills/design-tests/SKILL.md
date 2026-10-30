@@ -7,7 +7,7 @@ description: Design behavioral tests independently from an implementation so AI-
 
 ## Goal
 
-Turn the requirements into a verification contract that is independent of the implementation details.
+Turn the requirements into a minimal verification contract that is independent of the implementation details. Use `design-bdd-tests` for the functional BDD plan and retain its scenarios as the functional part of this contract.
 
 ## Inputs
 
@@ -20,13 +20,14 @@ Use the task contract, acceptance criteria, plan, repository testing conventions
 - Preserve existing behavior not explicitly changed by the task.
 - Include negative and boundary cases proportional to risk.
 - Bug fixes require a regression test that fails for the reported defect or an explicit explanation of why such a test is not feasible.
+- Reuse existing coverage and keep only tests that protect a distinct required behavior or material risk affected by the change. Do not create a second functional suite or duplicate matrix alongside the BDD plan.
 
 ## Workflow
 
-1. Convert each acceptance criterion into one or more observable behaviors.
+1. Use `design-bdd-tests` to map acceptance criteria to the smallest sufficient set of Given/When/Then scenarios, reusing existing tests where possible. If skill chaining is unavailable, follow its contract directly.
 2. Identify state/input boundaries and meaningful equivalence classes.
-3. Add negative cases for invalid, unauthorized, missing, duplicate, stale, or conflicting input where relevant.
-4. Add authorization and tenant-isolation cases for scoped resources.
+3. Add negative cases for invalid, unauthorized, missing, duplicate, stale, or conflicting input only when they protect a distinct requirement or material risk affected by the change.
+4. Add authorization and tenant-isolation cases when the change affects scoped access or those cases are required by repository instructions.
 5. Add concurrency, retry, idempotency, partial-failure, timeout, or ordering cases when the code has those semantics.
 6. Add compatibility tests for public APIs, schemas, events, persisted data, or old clients when relevant.
 7. Decide the cheapest reliable test layer for each behavior: unit, integration, contract, end-to-end, migration, or manual verification.
@@ -36,6 +37,8 @@ Use the task contract, acceptance criteria, plan, repository testing conventions
 ## Required output
 
 ### Behavioral test matrix
+Use the BDD plan's coverage and implementation mapping as this matrix, preserving its scenario IDs. Extend it only for additional required checks; do not restate the same scenarios in another table.
+
 For every test include:
 - ID
 - requirement protected
